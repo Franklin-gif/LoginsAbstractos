@@ -1,0 +1,238 @@
+/* === LOGIN V2 — ORGANIZADO SIN ABSTRACTAS === */
+/* Paleta: azul acerado / índigo — representa "orden sin herencia" */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=DM+Sans:wght@400;600;800&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1f2937;
+    --border: #30363d;
+    --blue: #58a6ff;
+    --blue-dim: #1a2a40;
+    --teal: #3fb1a6;
+    --text: #e6edf3;
+    --text-dim: #7d8590;
+    --ok: #56d364;
+    --error: #f85149;
+    --font-mono: 'IBM Plex Mono', monospace;
+    --font-display: 'DM Sans', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-image: radial-gradient(ellipse at 20% 50%, rgba(88, 166, 255, 0.04) 0%, transparent 60%);
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 2rem;
+    max-width: 900px;
+    width: 100%;
+}
+
+/* CARD */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--blue);
+    border-radius: 6px;
+    padding: 2rem;
+}
+
+.card-header { margin-bottom: 1.5rem; }
+.card-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.card-header p { color: var(--text-dim); font-size: 0.75rem; margin-top: 0.3rem; }
+
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+.dot-blue { background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+
+/* AVISO */
+.aviso {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin-bottom: 1.2rem;
+    border-left: 3px solid;
+}
+.aviso--error { background: #2d1b1b; border-color: var(--error); color: #ffaaaa; }
+.aviso--exito { background: #162116; border-color: var(--ok); color: #aaffaa; }
+
+/* FORM */
+.field { margin-bottom: 1rem; }
+.field label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.field input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.6rem 0.8rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field input:focus { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.15); }
+
+.botones { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+.btn {
+    flex: 1;
+    padding: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s, transform 0.1s;
+}
+.btn:hover { opacity: 0.85; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--blue); color: #0d1117; }
+.btn-secondary { background: var(--surface2); color: var(--text-dim); border: 1px solid var(--border); }
+
+/* FLOW PANEL */
+.flow-panel { display: flex; flex-direction: column; gap: 1rem; }
+.flow-panel h3 {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+}
+
+/* UML */
+.uml-diagram { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.uml-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+.uml-box.active {
+    border-color: var(--blue);
+    box-shadow: 0 0 14px rgba(88, 166, 255, 0.2);
+}
+
+.uml-head {
+    background: var(--surface2);
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+.class-name { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+
+.badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+}
+.badge-util   { background: #2a2a1a; color: #e0c060; }
+.badge-class  { background: #1a2e1a; color: #56d364; }
+.badge-interface { background: #1a2a3a; color: var(--blue); }
+.badge-abstract  { background: #2a1f3a; color: #c080ff; }
+.badge-file   { background: #2a1515; color: var(--error); }
+
+.uml-body { padding: 0.5rem 0.75rem; display: flex; flex-direction: column; gap: 0.3rem; }
+.uml-method {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    padding: 0.3rem 0.5rem;
+    border-radius: 3px;
+    border-left: 2px solid transparent;
+    transition: all 0.3s;
+}
+.uml-method.highlight {
+    background: rgba(88, 166, 255, 0.1);
+    border-left-color: var(--blue);
+    color: var(--text);
+}
+
+.arrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+}
+.arrow-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+.arrow-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+}
+
+.v2-nota {
+    font-size: 0.72rem;
+    color: var(--teal);
+    background: rgba(63, 177, 166, 0.06);
+    border: 1px dashed rgba(63, 177, 166, 0.3);
+    border-radius: 4px;
+    padding: 0.75rem;
+    line-height: 1.8;
+}
+
+/* EXEC LOG */
+.exec-log {
+    background: #090d12;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.75rem;
+    min-height: 80px;
+}
+.log-title {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+}
+.log-entry {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+    font-size: 0.75rem;
+}
+.log-icon { font-weight: 700; font-size: 0.7rem; flex-shrink: 0; margin-top: 1px; }
+.log-ok    { color: var(--ok); }
+.log-error { color: var(--error); }
+.log-text  { color: var(--text-dim); }
